@@ -91,15 +91,41 @@ main{width:min(1180px,100%);padding:22px clamp(12px,2vw,22px) 56px}
  .card{grid-template-columns:minmax(170px,28%) minmax(0,1fr);gap:14px;padding:15px}
  .pimg{height:190px}
 }
+
+/* 2026-12-02 layout: two company cards per desktop row */
+.wrap,main{max-width:1500px}
+main{padding-left:clamp(14px,2.2vw,34px);padding-right:clamp(14px,2.2vw,34px)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.card{grid-template-columns:minmax(0,1fr);gap:10px;padding:17px;min-width:0;height:100%}
+.visual{display:flex;flex-direction:column;min-width:0}
+.company{font-size:clamp(18px,1.45vw,22px);margin-bottom:2px}
+.page{margin-bottom:4px}
+.pimg{height:clamp(150px,14vw,205px);max-height:205px;margin:6px 0;object-fit:contain}
+.card>div:last-child{min-width:0}
+.collab-details{margin-top:8px}
+.collab-details summary{padding:9px 11px;font-size:14px}
+.collab-body{padding:0 11px 10px}
+.product{padding:10px 0}
+.product-title{font-size:15px}
+.cert{font-size:12px}
+.stats{justify-content:flex-start}
+@media(min-width:701px) and (max-width:900px){
+ .grid{grid-template-columns:1fr;gap:14px}
+ .card{grid-template-columns:minmax(190px,30%) minmax(0,1fr);gap:14px}
+ .pimg{height:190px}
+}
+@media(max-width:700px){
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .card{grid-template-columns:minmax(0,1fr);padding:13px;gap:9px}
+ .pimg{height:205px;max-height:205px}
+}
+
 </style></head><body>
 <header class="hero"><div class="wrap"><div style="font-size:12px;letter-spacing:.12em;color:#c7dce3">TAIWAN MEDICAL DEVICE & SUPPLIES INDUSTRY ASSOCIATION</div><h1>部桃｜國產醫材產品需求盤點</h1><p>會員廠產品總覽・臨床試驗合作・示範場域 POC 需求媒合</p><div class="note">本頁供院內需求盤點及後續產品交流媒合使用。勾選僅代表科內認知或了解意願，不代表採購、試用或臨床驗證承諾。</div></div></header>
 <main>
 <section class="panel"><b>填寫單位資訊</b><div class="fields" style="margin-top:12px"><div><label>科別／單位 <span class="required">＊必填</span></label><input id="dept" required placeholder="例如：骨科、護理部"></div><div><label>填寫人 <span class="required">＊必填</span></label><input id="person" required placeholder="請填寫姓名"></div><div><label>聯絡方式 <span class="required">＊必填</span></label><input id="contact" required placeholder="分機或電子郵件"></div></div><div class="meta">三項資料皆為必填，以利公會後續確認需求及安排廠商交流。</div></section>
-<section class="panel"><h2 style="margin:0 0 10px;font-size:20px;color:var(--navy)">臨床合作需求｜簡報第 6–7 頁</h2><div class="demand-grid">
-<div class="demand"><h3>臨床試驗需求</h3><span class="tag">臨床試驗</span><p>依簡報第 6 頁，盤點會員廠產品臨床試驗進度、科別、查驗登記進度及預計上市時程。</p><p>院方可優先留意：是否有合適臨床科別、試驗場域、收案條件及臨床合作意願。</p></div>
-<div class="demand"><h3>示範場域 POC 需求</h3><span class="tag">場域驗證</span><p>依簡報第 7 頁，盤點可導入院內場域進行概念驗證（POC）的產品與技術。</p><p>院方可優先留意：適用單位、實際使用情境、系統介接需求及驗證指標。</p></div></div><p class="meta" style="margin-top:12px">以下產品若與第 6–7 頁所列合作廠商相符，會在廠商版面加註「臨床試驗」或「場域 POC」標籤；其餘合作項目仍以原簡報需求表為準，避免錯誤配對。</p></section>
 <div class="toolbar"><input id="q" placeholder="搜尋公司、產品或關鍵字"><select id="filter"><option value="">全部科別分類</option></select><select id="company"><option value="">全部廠商</option></select><select id="pageSize" aria-label="每頁顯示廠商數"><option value="5" selected>每頁 5 家</option><option value="10">每頁 10 家</option></select></div>
-<div class="stats">本頁 <b id="shown">0</b> 家｜共 <b id="totalCompanies">43</b> 家廠商｜本頁 <b id="productCount">0</b> 項產品｜已回覆 <b id="count">0</b> 項產品</div><div id="cards" class="grid"></div><nav class="pagination" aria-label="廠商分頁"><button class="btn secondary" id="prevPage" type="button">上一頁</button><span id="pageInfo" aria-live="polite"></span><button class="btn secondary" id="nextPage" type="button">下一頁</button></nav>
+<div class="stats">目前頁面 <b id="shown">0</b> 家｜符合條件共 <b id="totalCompanies">43</b> 家廠商｜本頁 <b id="productCount">0</b> 項產品｜已回覆 <b id="count">0</b> 項產品</div><div id="cards" class="grid"></div><nav class="pagination" aria-label="廠商分頁"><button class="btn secondary" id="prevPage" type="button">上一頁</button><span id="pageInfo" aria-live="polite"></span><button class="btn secondary" id="nextPage" type="button">下一頁</button></nav>
 <section class="panel actions" style="margin-top:16px"><div><b>完成勾選後送出</b><div id="status" class="meta">請逐家廠商勾選，完成後一次提交。</div></div><div><button class="btn secondary" id="csv">下載 CSV</button> <button class="btn primary" id="send">送出回覆</button></div></section>
 <p class="foot">產品資訊及取證／認證內容依會員簡報彙整，非逐項 TFDA 資料庫查證；正式提供院方前，應由廠商確認產品型號、許可證字號及最新適用範圍。臨床試驗及場域 POC 資訊依簡報第 6–7 頁整理，合作資格、時程及實際執行條件仍須由醫院與廠商另行確認。</p>
 </main>
@@ -155,7 +181,8 @@ function render(){
   count+=ps.length;let first=ps[0];
   return '<article class="card"><div class="visual"><div class="company">'+esc(co)+'</div><div class="page">公司產品總覽｜簡報第 '+esc([...new Set(ps.map(p=>p.page))].join("、"))+' 頁</div><img class="pimg" loading="lazy" src="assets/slide-'+esc(first.page)+'.jpg" alt="'+esc(co)+'產品簡報圖片" onerror="this.hidden=true"><div class="links">'+(first.url?'<a href="'+esc(first.url)+'" target="_blank" rel="noopener">廠商網站 ↗</a>':'')+'</div>'+collaborationMarkup(co)+'</div><div><div class="meta"><b>適用科別：</b>'+esc([...new Set(ps.flatMap(p=>deptText(p).split(/[／/、，,；]/).map(x=>x.trim()).filter(Boolean)))].join("、"))+'</div>'+ps.map(p=>{let st=state[p.id]||{};return '<div class="product"><div class="product-title">'+esc(p.name)+'</div><div class="meta"><b>產品類別：</b>'+esc(p.category)+'</div><div class="cert"><b>取證／認證：</b>'+esc(p.cert)+'</div><div class="choices"><label><input type="radio" name="r'+p.id+'" value="已知悉" '+(st.choice==="已知悉"?"checked":"")+'> 已知悉</label><label><input type="radio" name="r'+p.id+'" value="有興趣進一步了解" '+(st.choice==="有興趣進一步了解"?"checked":"")+'> 有興趣進一步了解</label></div><input class="remark" data-id="'+p.id+'" placeholder="選填：希望了解的規格／臨床試驗／場域驗證需求" value="'+esc(st.remark||"")+'"></div>'}).join("")+'</div></article>'
  }).join("");
- $("shown").textContent=visible.length;
+ $("shown").textContent=pageCompanies.length;
+  $("totalCompanies").textContent=visible.length;
  $("productCount").textContent=products.filter(p=>(!c||p.company===c)&&(!q||[p.company,p.name,p.category,p.departments].join(" ").toLowerCase().includes(q))&&matchesCategory(p,d)).length;
  $("count").textContent=Object.values(state).filter(x=>x.choice).length;
  $("pageInfo").textContent='第 '+currentPage+'／'+totalPages+' 頁｜本頁 '+pageCompanies.length+' 家，共 '+visible.length+' 家';
