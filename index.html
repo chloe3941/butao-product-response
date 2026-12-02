@@ -120,6 +120,47 @@ main{padding-left:clamp(14px,2.2vw,34px);padding-right:clamp(14px,2.2vw,34px)}
  .pimg{height:205px;max-height:205px}
 }
 
+
+/* 2026-12-02 compact vendor cards: reduce the empty middle and align content */
+@media(min-width:1025px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .card{
+   grid-template-columns:minmax(145px,27%) minmax(0,1fr);
+   gap:12px;
+   padding:14px;
+   align-items:start;
+ }
+ .visual{display:block;min-width:0}
+ .pimg{height:145px;max-height:145px;margin:5px 0}
+ .card>div:last-child{min-width:0}
+ .company{font-size:19px;line-height:1.35}
+ .page{font-size:12px;line-height:1.4}
+ .product{padding:8px 0}
+ .product-title{font-size:14px;line-height:1.4}
+ .meta{font-size:12px;margin:5px 0;line-height:1.45}
+ .cert{font-size:11px;padding:7px;margin-top:6px;line-height:1.45}
+ .choices{gap:5px 10px;margin:6px 0}
+ .choices label{font-size:12px;min-height:28px}
+ .remark{font-size:12px;padding:8px;min-height:36px}
+ .collab-details{margin-top:6px}
+ .collab-details summary{padding:7px 8px;font-size:12px}
+ .collab-body{padding:0 8px 8px}
+ .collab-body p{font-size:12px;margin:4px 0}
+ .links{font-size:12px;margin:5px 0}
+}
+@media(min-width:701px) and (max-width:1024px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}
+ .pimg{height:125px;max-height:125px}
+ .product-title{font-size:14px}
+ .meta,.cert,.choices label,.remark{font-size:12px}
+}
+@media(max-width:700px){
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .card{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}
+ .pimg{height:165px;max-height:165px}
+}
+
 </style></head><body>
 <header class="hero"><div class="wrap"><div style="font-size:12px;letter-spacing:.12em;color:#c7dce3">TAIWAN MEDICAL DEVICE & SUPPLIES INDUSTRY ASSOCIATION</div><h1>部桃｜國產醫材產品需求盤點</h1><p>會員廠產品總覽・臨床試驗合作・示範場域 POC 需求媒合</p><div class="note">本頁供院內需求盤點及後續產品交流媒合使用。勾選僅代表科內認知或了解意願，不代表採購、試用或臨床驗證承諾。</div></div></header>
 <main>
