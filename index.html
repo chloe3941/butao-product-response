@@ -314,7 +314,7 @@ main{width:100%;max-width:1800px;margin-left:auto;margin-right:auto;padding-left
 </main>
 <div class="zoom-view" id="zoomView" role="dialog" aria-modal="true" aria-label="產品簡報圖片放大檢視"><button class="zoom-close" id="zoomClose" aria-label="關閉">×</button><img id="zoomImage" alt="放大產品簡報圖片"><div class="zoom-hint">點擊圖片外圍或按 Esc 關閉</div></div>
 <script src="products.json.js?v=20261202-2"></script><script>
-const API_URL="https://script.google.com/macros/s/AKfycbzvR517BTVX0dANoY8N7yY8ulyrXEeFeT3lmRU3cy8wkHt307-PgELwycy-YC0bn/exec";
+const API_URL="https://script.google.com/macros/s/AKfycbzvR517BTVX0dANoY8N7yY8ulyrXEeFeT3lmRU3cy8wkHt307-PgELwycy-YC0bna9z4w/exec";
 const products=window.PRODUCTS||[],state={};const $=id=>document.getElementById(id);
 const companies=[...new Set(products.map(p=>(p.company||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
 const categories=["外科（一般外科）","外科系（骨科／神經外科／胸腔外科／心臟外科／整形外科等）","內科系（含胸腔內科／心臟內科／神經內科等）","婦兒科系（婦產科／小兒科）","五官科系（眼科／耳鼻喉科）","牙科系","急重症／麻醉","影像／檢驗","護理／病房／照護","復健／輔具","其他／跨科別"];
