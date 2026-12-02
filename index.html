@@ -31,6 +31,66 @@ main{padding-top:24px}
 .zoom-close{position:absolute;top:18px;right:22px;color:white;background:#ffffff22;border:1px solid #ffffff66;border-radius:50%;width:42px;height:42px;font-size:25px;cursor:pointer}
 .zoom-hint{position:absolute;bottom:16px;color:#d9e5e9;font-size:13px}
 @media(max-width:760px){.collab{padding:10px}.zoom-view{padding:10px}}
+
+/* Responsive layout refinement */
+:root{--navy:#17384c;--teal:#087f83;--ink:#243b49;--muted:#607581;--line:#d1dfe1;--bg:#eaf0f1}
+html{scroll-behavior:smooth}
+body{background:#eaf0f1;color:var(--ink)}
+.hero{padding:clamp(22px,4vw,38px) 18px}
+.hero h1{font-size:clamp(23px,3vw,31px);line-height:1.3}
+main{width:min(1180px,100%);padding:22px clamp(12px,2vw,22px) 56px}
+.panel{border-radius:14px;padding:clamp(14px,2vw,20px);background:#fbfdfc}
+.fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.toolbar{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(130px,1fr));gap:10px;padding:12px;background:#eaf0f1f2;border:1px solid #d5e0e2;border-radius:12px}
+.toolbar input,.toolbar select,.fields input{min-width:0;min-height:44px;background:#fff}
+.stats{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:9px 2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.card{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);gap:clamp(14px,2vw,24px);padding:clamp(14px,2vw,22px);border-radius:14px;align-items:start}
+.visual{min-width:0}
+.company{font-size:clamp(18px,2vw,22px);line-height:1.4;overflow-wrap:anywhere}
+.pimg{height:clamp(180px,22vw,260px);width:100%;object-fit:contain;background:#e7eeee;border:1px solid #d5e0e2}
+.product{padding:13px 0}
+.product-title{font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.meta,.cert{line-height:1.6;overflow-wrap:anywhere}
+.choices{gap:12px 20px}
+.choices label{display:inline-flex;align-items:center;gap:5px;min-height:34px}
+.remark{min-height:42px}
+.collab-details{margin-top:10px;border:1px solid #cbdcda;border-radius:10px;background:#f5f9f7;overflow:hidden}
+.collab-details summary{cursor:pointer;list-style:none;padding:11px 13px;font-weight:750;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.collab-details summary::-webkit-details-marker{display:none}
+.collab-details summary:after{content:"＋";font-size:18px;color:#24656a}
+.collab-details[open] summary:after{content:"－"}
+.collab-details.clinical{border-left:4px solid #bd7b2c}
+.collab-details.poc{border-left:4px solid #16858a}
+.collab-body{padding:0 13px 12px}
+.collab-body p{margin:6px 0;font-size:14px;line-height:1.6}
+.collab-body b{color:#234654}
+.pagination{position:sticky;bottom:0;background:#eaf0f1f2;backdrop-filter:blur(8px);z-index:3;margin:8px -4px 0;border-radius:10px}
+.pagination .btn{min-width:92px;min-height:42px}
+.demand-grid{gap:12px}
+.demand{background:#f5f9f8}
+@media(min-width:1100px){main{padding-left:22px;padding-right:22px}}
+@media(max-width:900px){
+ .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card{grid-template-columns:minmax(190px,32%) minmax(0,1fr)}
+}
+@media(max-width:700px){
+ .hero{padding:22px 15px}
+ main{padding:14px 10px 42px}
+ .fields,.toolbar,.demand-grid{grid-template-columns:minmax(0,1fr)}
+ .card{grid-template-columns:minmax(0,1fr);padding:13px;gap:10px}
+ .pimg{height:210px}
+ .toolbar{position:static}
+ .pagination{gap:8px;flex-wrap:wrap}
+ .pagination .btn{min-width:78px;padding:9px 12px}
+ .choices{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .choices label{font-size:13px}
+ .stats{font-size:13px}
+}
+@media(min-width:701px) and (max-width:1024px){
+ .card{grid-template-columns:minmax(170px,28%) minmax(0,1fr);gap:14px;padding:15px}
+ .pimg{height:190px}
+}
 </style></head><body>
 <header class="hero"><div class="wrap"><div style="font-size:12px;letter-spacing:.12em;color:#c7dce3">TAIWAN MEDICAL DEVICE & SUPPLIES INDUSTRY ASSOCIATION</div><h1>部桃｜國產醫材產品需求盤點</h1><p>會員廠產品總覽・臨床試驗合作・示範場域 POC 需求媒合</p><div class="note">本頁供院內需求盤點及後續產品交流媒合使用。勾選僅代表科內認知或了解意願，不代表採購、試用或臨床驗證承諾。</div></div></header>
 <main>
@@ -39,15 +99,15 @@ main{padding-top:24px}
 <div class="demand"><h3>臨床試驗需求</h3><span class="tag">臨床試驗</span><p>依簡報第 6 頁，盤點會員廠產品臨床試驗進度、科別、查驗登記進度及預計上市時程。</p><p>院方可優先留意：是否有合適臨床科別、試驗場域、收案條件及臨床合作意願。</p></div>
 <div class="demand"><h3>示範場域 POC 需求</h3><span class="tag">場域驗證</span><p>依簡報第 7 頁，盤點可導入院內場域進行概念驗證（POC）的產品與技術。</p><p>院方可優先留意：適用單位、實際使用情境、系統介接需求及驗證指標。</p></div></div><p class="meta" style="margin-top:12px">以下產品若與第 6–7 頁所列合作廠商相符，會在廠商版面加註「臨床試驗」或「場域 POC」標籤；其餘合作項目仍以原簡報需求表為準，避免錯誤配對。</p></section>
 <div class="toolbar"><input id="q" placeholder="搜尋公司、產品或關鍵字"><select id="filter"><option value="">全部科別分類</option></select><select id="company"><option value="">全部廠商</option></select><select id="pageSize" aria-label="每頁顯示廠商數"><option value="5" selected>每頁 5 家</option><option value="10">每頁 10 家</option></select></div>
-<div class="stats">顯示 <b id="shown">0</b> 家廠商｜<b id="productCount">0</b> 項產品｜已回覆 <b id="count">0</b> 項產品</div><div id="cards" class="grid"></div><nav class="pagination" aria-label="廠商分頁"><button class="btn secondary" id="prevPage" type="button">上一頁</button><span id="pageInfo" aria-live="polite"></span><button class="btn secondary" id="nextPage" type="button">下一頁</button></nav>
+<div class="stats">本頁 <b id="shown">0</b> 家｜共 <b id="totalCompanies">43</b> 家廠商｜本頁 <b id="productCount">0</b> 項產品｜已回覆 <b id="count">0</b> 項產品</div><div id="cards" class="grid"></div><nav class="pagination" aria-label="廠商分頁"><button class="btn secondary" id="prevPage" type="button">上一頁</button><span id="pageInfo" aria-live="polite"></span><button class="btn secondary" id="nextPage" type="button">下一頁</button></nav>
 <section class="panel actions" style="margin-top:16px"><div><b>完成勾選後送出</b><div id="status" class="meta">請逐家廠商勾選，完成後一次提交。</div></div><div><button class="btn secondary" id="csv">下載 CSV</button> <button class="btn primary" id="send">送出回覆</button></div></section>
 <p class="foot">產品資訊及取證／認證內容依會員簡報彙整，非逐項 TFDA 資料庫查證；正式提供院方前，應由廠商確認產品型號、許可證字號及最新適用範圍。臨床試驗及場域 POC 資訊依簡報第 6–7 頁整理，合作資格、時程及實際執行條件仍須由醫院與廠商另行確認。</p>
 </main>
 <div class="zoom-view" id="zoomView" role="dialog" aria-modal="true" aria-label="產品簡報圖片放大檢視"><button class="zoom-close" id="zoomClose" aria-label="關閉">×</button><img id="zoomImage" alt="放大產品簡報圖片"><div class="zoom-hint">點擊圖片外圍或按 Esc 關閉</div></div>
-<script src="products.json.js"></script><script>
+<script src="products.json.js?v=20261202-2"></script><script>
 const API_URL="";
 const products=window.PRODUCTS||[],state={};const $=id=>document.getElementById(id);
-const companies=[...new Set(products.map(p=>p.company))].sort();
+const companies=[...new Set(products.map(p=>(p.company||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
 const categories=["外科（一般外科）","外科系（骨科／神經外科／胸腔外科／心臟外科／整形外科等）","內科系（含胸腔內科／心臟內科／神經內科等）","婦兒科系（婦產科／小兒科）","五官科系（眼科／耳鼻喉科）","牙科系","急重症／麻醉","影像／檢驗","護理／病房／照護","復健／輔具","其他／跨科別"];
 const groupMap={"外科（一般外科）":["一般外科","外科","腹腔／外科","外科手術"],"外科系（骨科／神經外科／胸腔外科／心臟外科／整形外科等）":["骨科","神經外科","胸腔外科","心臟外科","整形外科","大腸直腸外科","乳房外科","口腔顎面外科"],"內科系（含胸腔內科／心臟內科／神經內科等）":["內科","胸腔內科","心臟內科","神經內科","肝膽腸胃科","胃腸科","風濕免疫科","新陳代謝科","精神科","身心科"],"婦兒科系（婦產科／小兒科）":["婦產科","小兒科"],"五官科系（眼科／耳鼻喉科）":["眼科","耳鼻喉科"],"牙科系":["牙科","齒顎矯正科","植牙專科"],"急重症／麻醉":["急診","急重症","急救科","麻醉科","加護"],"影像／檢驗":["放射科","影像醫學科","檢驗科"],"護理／病房／照護":["護理部","護理之家","病房","加護病房","照護","長照","居家"],"復健／輔具":["復健科","輔具","高齡醫學科"]};
 categories.forEach(x=>$("filter").add(new Option(x,x)));companies.forEach(x=>$("company").add(new Option(x,x)));
@@ -71,7 +131,17 @@ const collabData={
 "醫百科技股份有限公司":{poc:[{product:"雷帝納手術導航系統",dept:"神經外科及相關手術科別",date:"進場日待院方與廠商確認"}]},
 "鈦隼生物科技股份有限公司":{poc:[{product:"NaoTrac Planning Software for Neurosurgery（Brain Navigation Guide）",dept:"神經外科",date:"進場日待院方與廠商確認"}]}
 };
-function collaborationMarkup(company){const d=collabData[company];if(!d)return "";let out="";for(const [key,label] of [["clinical","臨床試驗"],["poc","示範場域 POC"]]){(d[key]||[]).forEach(x=>{out+='<div class="collab '+(key==="clinical"?"clinical":"poc")+'"><h4><span class="tag '+(key==="clinical"?"clinical":"poc")+'">'+label+'</span></h4><p><b>產品：</b>'+esc(x.product)+'</p><p><b>科別／單位：</b>'+esc(x.dept)+'</p><p><b>預計進場／上市日：</b>'+esc(x.date)+'</p></div>'})}return out}
+function collaborationMarkup(company){
+ const d=collabData[company];if(!d)return "";
+ let out="";
+ for(const [key,label] of [["clinical","臨床試驗"],["poc","場域驗證 POC"]]){
+  const items=d[key]||[];if(!items.length)continue;
+  out+='<details class="collab-details '+(key==="clinical"?"clinical":"poc")+'"><summary><span>'+label+'</span><span class="tag '+(key==="clinical"?"clinical":"poc")+'">'+items.length+' 項合作資訊</span></summary><div class="collab-body">';
+  items.forEach(x=>{out+='<p><b>產品：</b>'+esc(x.product)+'</p><p><b>科別／單位：</b>'+esc(x.dept)+'</p><p><b>進場／上市情形：</b>'+esc(x.date)+'</p><hr style="border:0;border-top:1px solid #dbe5e3;margin:9px 0">';});
+  out+='</div></details>';
+ }
+ return out;
+}
 let currentPage=1;
 function render(){
  let q=$("q").value.toLowerCase(),d=$("filter").value,c=$("company").value;
