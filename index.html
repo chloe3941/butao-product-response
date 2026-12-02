@@ -234,10 +234,45 @@ body{font-size:16px;line-height:1.7}
  .card .choices label,.card .remark{font-size:15px}
 }
 
+
+/* 2026-12-02: wider content area, larger vendor cards, and five contact fields */
+main{width:100%;max-width:1800px;margin-left:auto;margin-right:auto;padding-left:clamp(16px,2.4vw,42px);padding-right:clamp(16px,2.4vw,42px)}
+#cards.grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#cards .card{width:100%;min-width:0;padding:20px;gap:16px}
+#cards .card .company{font-size:23px}
+#cards .card .product-title{font-size:18px;line-height:1.6}
+#cards .card .meta{font-size:15px;line-height:1.7}
+#cards .card .cert{font-size:14px;line-height:1.7;padding:10px}
+#cards .card .choices label{font-size:15px}
+#cards .card .remark{font-size:15px}
+#cards .card .collab-details summary{font-size:15px}
+#cards .card .collab-body p{font-size:15px}
+.fields{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.fields>div{min-width:0}
+.fields input{min-width:0;width:100%;font-size:15px}
+@media(min-width:1400px){
+ #cards.grid{gap:22px}
+ #cards .card{padding:22px;gap:18px}
+ #cards .card .product-title{font-size:19px}
+ #cards .card .meta{font-size:16px}
+}
+@media(min-width:701px) and (max-width:1100px){
+ .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cards.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ #cards .card{grid-template-columns:minmax(0,1fr);padding:15px}
+ #cards .card .company{font-size:21px}
+ #cards .card .product-title{font-size:16px}
+}
+@media(max-width:700px){
+ .fields{grid-template-columns:minmax(0,1fr)}
+ #cards.grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #cards .card{grid-template-columns:minmax(0,1fr);padding:15px}
+}
+
 </style></head><body>
 <header class="hero"><div class="wrap"><div style="font-size:15px;letter-spacing:.08em;color:#d8e8ec;font-weight:700">臺灣醫材公會/國產醫材產品</div><h1>部桃｜國產醫材產品需求盤點</h1><p>會員廠產品總覽・臨床試驗合作・示範場域 POC 需求媒合</p><div class="note">本頁供院內需求盤點及後續產品交流媒合使用。勾選僅代表科內認知或了解意願，不代表採購、試用或臨床驗證承諾。</div></div></header>
 <main>
-<section class="panel"><b>填寫單位資訊</b><div class="fields" style="margin-top:12px"><div><label>科別／單位 <span class="required">＊必填</span></label><input id="dept" required placeholder="例如：骨科、護理部"></div><div><label>填寫人 <span class="required">＊必填</span></label><input id="person" required placeholder="請填寫姓名"></div><div><label>聯絡方式 <span class="required">＊必填</span></label><input id="contact" required placeholder="分機或電子郵件"></div></div><div class="meta">三項資料皆為必填，以利公會後續確認需求及安排廠商交流。</div></section>
+<section class="panel"><b>填寫單位資訊</b><div class="fields" style="margin-top:12px"><div><label>醫院名稱 <span class="required">＊必填</span></label><input id="hospital" required placeholder="請填寫醫院全名"></div><div><label>科別／單位 <span class="required">＊必填</span></label><input id="dept" required placeholder="例如：骨科、護理部"></div><div><label>填寫人 <span class="required">＊必填</span></label><input id="person" required placeholder="請填寫姓名"></div><div><label>聯絡電話 <span class="required">＊必填</span></label><input id="phone" type="tel" required placeholder="請填寫電話或分機"></div><div><label>Email <span class="required">＊必填</span></label><input id="email" type="email" required placeholder="請填寫電子郵件"></div></div><div class="meta">醫院名稱、科別／單位、填寫人、聯絡電話及 Email 皆為必填，以利公會後續確認需求及安排廠商交流。</div></section>
 <div class="toolbar"><input id="q" placeholder="搜尋公司、產品或關鍵字"><select id="filter"><option value="">全部科別分類</option></select><select id="company"><option value="">全部廠商</option></select><select id="pageSize" aria-label="每頁顯示廠商數"><option value="5" selected>每頁 5 家</option><option value="10">每頁 10 家</option></select></div>
 <div class="stats">目前頁面 <b id="shown">0</b> 家｜符合條件共 <b id="totalCompanies">43</b> 家廠商｜本頁 <b id="productCount">0</b> 項產品｜已回覆 <b id="count">0</b> 項產品</div><div id="cards" class="grid"></div><nav class="pagination" aria-label="廠商分頁"><button class="btn secondary" id="prevPage" type="button">上一頁</button><span id="pageInfo" aria-live="polite"></span><button class="btn secondary" id="nextPage" type="button">下一頁</button></nav>
 <section class="panel actions" style="margin-top:16px"><div><b>完成勾選後送出</b><div id="status" class="meta">請逐家廠商勾選，完成後一次提交。</div></div><div><button class="btn secondary" id="csv">下載 CSV</button> <button class="btn primary" id="send">送出回覆</button></div></section>
@@ -293,7 +328,7 @@ function render(){
  $("cards").innerHTML=pageCompanies.map(co=>{
   let ps=products.filter(p=>p.company===co).filter(p=>(!q||[p.company,p.name,p.category,p.departments].join(" ").toLowerCase().includes(q))&&matchesCategory(p,d));
   count+=ps.length;let first=ps[0];
-  return '<article class="card"><div class="visual"><div class="company">'+esc(co)+'</div><div class="page">公司產品總覽｜簡報第 '+esc([...new Set(ps.map(p=>p.page))].join("、"))+' 頁</div><img class="pimg" loading="lazy" src="assets/slide-'+esc(first.page)+'.jpg" alt="'+esc(co)+'產品簡報圖片" onerror="this.hidden=true"><div class="links">'+(first.url?'<a href="'+esc(first.url)+'" target="_blank" rel="noopener">廠商網站 ↗</a>':'')+'</div>'+collaborationMarkup(co)+'</div><div><div class="meta"><b>適用科別：</b>'+esc([...new Set(ps.flatMap(p=>deptText(p).split(/[／/、，,；]/).map(x=>x.trim()).filter(Boolean)))].join("、"))+'</div>'+ps.map(p=>{let st=state[p.id]||{};return '<div class="product"><div class="product-title">'+esc(p.name)+'</div><div class="meta"><b>產品類別：</b>'+esc(p.category)+'</div><div class="cert"><b>取證／認證：</b>'+esc(p.cert)+'</div><div class="choices"><label><input type="radio" name="r'+p.id+'" value="已知悉" '+(st.choice==="已知悉"?"checked":"")+'> 已知悉</label><label><input type="radio" name="r'+p.id+'" value="有興趣進一步了解" '+(st.choice==="有興趣進一步了解"?"checked":"")+'> 有興趣進一步了解</label></div><input class="remark" data-id="'+p.id+'" placeholder="選填：希望了解的規格／臨床試驗／場域驗證需求" value="'+esc(st.remark||"")+'"></div>'}).join("")+'</div></article>'
+  return '<article class="card"><div class="visual"><div class="company">'+esc(co)+'</div><div class="page">公司產品總覽｜簡報第 '+esc([...new Set(ps.map(p=>p.page))].join("、"))+' 頁</div><img class="pimg" loading="lazy" src="assets/slide-'+esc(first.page)+'.jpg" alt="'+esc(co)+'產品簡報圖片" onerror="this.hidden=true"><div class="links">'+(first.url?'<a href="'+esc(first.url)+'" target="_blank" rel="noopener">廠商網站 ↗</a>':'')+'</div>'+collaborationMarkup(co)+'</div><div><div class="meta"><b>適用科別：</b>'+esc([...new Set(ps.flatMap(p=>deptText(p).split(/[／/、，,；]/).map(x=>x.trim()).filter(Boolean)))].join("、"))+'</div>'+ps.map(p=>{let st=state[p.id]||{};return '<div class="product"><div class="product-title">'+esc(p.name)+'</div><div class="meta"><b>產品類別：</b>'+esc(p.category)+'</div><div class="cert"><b>產品認證：</b>'+esc((p.cert||"").replace(/（簡報列示）/g,"").replace(/（簡報列示；/g,"（").replace(/（簡報列示，/g,"（"))+'</div><div class="choices"><label><input type="radio" name="r'+p.id+'" value="已知悉" '+(st.choice==="已知悉"?"checked":"")+'> 已知悉</label><label><input type="radio" name="r'+p.id+'" value="有興趣進一步了解" '+(st.choice==="有興趣進一步了解"?"checked":"")+'> 有興趣進一步了解</label></div><input class="remark" data-id="'+p.id+'" placeholder="選填：希望了解的規格／臨床試驗／場域驗證需求" value="'+esc(st.remark||"")+'"></div>'}).join("")+'</div></article>'
  }).join("");
  $("shown").textContent=pageCompanies.length;
   $("totalCompanies").textContent=visible.length;
@@ -305,10 +340,10 @@ function render(){
  $("cards").querySelectorAll("[data-id]").forEach(el=>el.oninput=e=>{let id=e.target.dataset.id;state[id]=state[id]||{};state[id].remark=e.target.value});
 }
 ["q","filter","company"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",()=>{currentPage=1;render()}));$("pageSize").addEventListener("change",()=>{currentPage=1;render()});$("prevPage").onclick=()=>{if(currentPage>1){currentPage--;render();$("cards").scrollIntoView({behavior:"smooth",block:"start"})}};$("nextPage").onclick=()=>{currentPage++;render();$("cards").scrollIntoView({behavior:"smooth",block:"start"})};
-function payload(){return {unit:$("dept").value.trim(),respondent:$("person").value.trim(),contact:$("contact").value.trim(),responses:products.filter(p=>state[p.id]?.choice).map(p=>({company:p.company,product:p.name,department:p.departments,choice:state[p.id].choice,remark:state[p.id].remark||"",slide:p.page,website:p.url||""}))}}
-function csv(){let p=payload(),r=[["填寫單位","填寫人","聯絡方式","公司","產品","適用科別","回覆","備註","簡報頁碼","網址"],...p.responses.map(x=>[p.unit,p.respondent,p.contact,x.company,x.product,x.department,x.choice,x.remark,x.slide,x.website])];return "\ufeff"+r.map(a=>a.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n")}
+function payload(){return {hospital:$("hospital").value.trim(),unit:$("dept").value.trim(),respondent:$("person").value.trim(),phone:$("phone").value.trim(),email:$("email").value.trim(),contact:$("phone").value.trim(),responses:products.filter(p=>state[p.id]?.choice).map(p=>({company:p.company,product:p.name,department:p.departments,choice:state[p.id].choice,remark:state[p.id].remark||"",slide:p.page,website:p.url||""}))}}
+function csv(){let p=payload(),r=[["醫院名稱","科別／單位","填寫人","聯絡電話","Email","公司","產品","適用科別","回覆","備註","簡報頁碼","網址"],...p.responses.map(x=>[p.hospital,p.unit,p.respondent,p.phone,p.email,x.company,x.product,x.department,x.choice,x.remark,x.slide,x.website])];return "\ufeff"+r.map(a=>a.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n")}
 $("csv").onclick=()=>{let p=payload();if(!p.responses.length)return alert("請先勾選產品");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv()],{type:"text/csv;charset=utf-8"}));a.download="部桃產品需求回覆.csv";a.click();URL.revokeObjectURL(a.href)};
-$("send").onclick=async()=>{let p=payload();if(!p.unit||!p.respondent||!p.contact){alert("請完整填寫科別／單位、填寫人及聯絡方式，三項皆為必填。");return}if(!p.responses.length){alert("請至少勾選一項產品");return}if(!API_URL){$("status").textContent="展示模式：尚未連接 Google Sheets 回覆資料庫，請先下載 CSV。";return alert("集中收件功能尚未完成設定")}try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:new URLSearchParams({payload:JSON.stringify(p)})});$("status").textContent="已送出，請公會管理端核對收件紀錄";alert("回覆已送出")}catch(e){alert("送出失敗，請下載 CSV 交由公會承辦人")}};
+$("send").onclick=async()=>{let p=payload();if(!p.hospital||!p.unit||!p.respondent||!p.phone||!p.email){alert("請完整填寫醫院名稱、科別／單位、填寫人、聯絡電話及 Email，皆為必填。");return}if(!p.responses.length){alert("請至少勾選一項產品");return}if(!API_URL){$("status").textContent="展示模式：尚未連接 Google Sheets 回覆資料庫，請先下載 CSV。";return alert("集中收件功能尚未完成設定")}try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:new URLSearchParams({payload:JSON.stringify(p)})});$("status").textContent="已送出，請公會管理端核對收件紀錄";alert("回覆已送出")}catch(e){alert("送出失敗，請下載 CSV 交由公會承辦人")}};
 render();
 const zoom=$("zoomView"),zoomImg=$("zoomImage");
 $("cards").addEventListener("click",e=>{const img=e.target.closest(".pimg");if(!img||img.hidden)return;zoomImg.src=img.src;zoomImg.alt=img.alt;zoom.classList.add("open");document.body.style.overflow="hidden"});
