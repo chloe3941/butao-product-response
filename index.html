@@ -314,7 +314,7 @@ main{width:100%;max-width:1800px;margin-left:auto;margin-right:auto;padding-left
 </main>
 <div class="zoom-view" id="zoomView" role="dialog" aria-modal="true" aria-label="產品簡報圖片放大檢視"><button class="zoom-close" id="zoomClose" aria-label="關閉">×</button><img id="zoomImage" alt="放大產品簡報圖片"><div class="zoom-hint">點擊圖片外圍或按 Esc 關閉</div></div>
 <script src="products.json.js?v=20261202-2"></script><script>
-const API_URL="";
+const API_URL="https://script.google.com/macros/s/AKfycbzvR517BTVX0dANoY8N7yY8ulyrXEeFeT3lmRU3cy8wkHt307-PgELwycy-YC0bn/exec";
 const products=window.PRODUCTS||[],state={};const $=id=>document.getElementById(id);
 const companies=[...new Set(products.map(p=>(p.company||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
 const categories=["外科（一般外科）","外科系（骨科／神經外科／胸腔外科／心臟外科／整形外科等）","內科系（含胸腔內科／心臟內科／神經內科等）","婦兒科系（婦產科／小兒科）","五官科系（眼科／耳鼻喉科）","牙科系","急重症／麻醉","影像／檢驗","護理／病房／照護","復健／輔具","其他／跨科別"];
@@ -381,7 +381,7 @@ function openOtherQuestionEmail(){const p=payload();if(!p.hospital||!p.unit||!p.
 $("otherQuestion").onclick=openOtherQuestionEmail;
 function csv(){let p=payload(),r=[["醫院名稱","科別／單位","填寫人","聯絡電話","Email","公司","產品","適用科別","回覆","備註","簡報頁碼","網址"],...p.responses.map(x=>[p.hospital,p.unit,p.respondent,p.phone,p.email,x.company,x.product,x.department,x.choice,x.remark,x.slide,x.website])];return "\ufeff"+r.map(a=>a.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n")}
 $("csv").onclick=()=>{let p=payload();if(!p.responses.length)return alert("請先勾選產品");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv()],{type:"text/csv;charset=utf-8"}));a.download="部桃產品需求回覆.csv";a.click();URL.revokeObjectURL(a.href)};
-$("send").onclick=async()=>{let p=payload();if(!p.hospital||!p.unit||!p.respondent||!p.phone||!p.email){alert("請完整填寫醫院名稱、科別／單位、填寫人、聯絡電話及 Email，皆為必填。");return}if(!p.responses.length){alert("請至少勾選一項產品");return}if(!API_URL){$("status").textContent="展示模式：尚未連接 Google Sheets 回覆資料庫，請先下載 CSV。";return alert("集中收件功能尚未完成設定")}try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:new URLSearchParams({payload:JSON.stringify(p)})});$("status").textContent="已送出，請公會管理端核對收件紀錄";alert("回覆已送出")}catch(e){alert("送出失敗，請下載 CSV 交由公會承辦人")}};
+$("send").onclick=async()=>{let p=payload();if(!p.hospital||!p.unit||!p.respondent||!p.phone||!p.email){alert("請完整填寫醫院名稱、科別／單位、填寫人、聯絡電話及 Email，皆為必填。");return}if(!p.responses.length){alert("請至少勾選一項產品");return}if(!API_URL){$("status").textContent="展示模式：尚未連接 Google Sheets 回覆資料庫，請先下載 CSV。";return alert("集中收件功能尚未完成設定")}try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:new URLSearchParams({payload:JSON.stringify(p)})});$("status").textContent="送出請求已完成；因瀏覽器安全限制，尚無法即時確認資料是否寫入，請公會管理端核對試算表。";alert("送出請求已送出。請稍後由公會管理端確認試算表是否收到資料；確認前請勿重複送出。")}catch(e){alert("送出失敗，請下載 CSV 交由公會承辦人")}};
 render();
 const zoom=$("zoomView"),zoomImg=$("zoomImage");
 $("cards").addEventListener("click",e=>{const img=e.target.closest(".pimg");if(!img||img.hidden)return;zoomImg.src=img.src;zoomImg.alt=img.alt;zoom.classList.add("open");document.body.style.overflow="hidden"});
