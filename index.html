@@ -161,8 +161,43 @@ main{padding-left:clamp(14px,2.2vw,34px);padding-right:clamp(14px,2.2vw,34px)}
  .pimg{height:165px;max-height:165px}
 }
 
+
+/* 2026-12-02 readability and association identity */
+body{font-size:16px;line-height:1.7}
+.hero .wrap>div:first-child{font-size:15px!important;letter-spacing:.08em}
+.hero h1{font-size:clamp(26px,3.2vw,34px);margin:10px 0}
+.hero p{font-size:16px;line-height:1.7}
+.note{font-size:15px;line-height:1.7}
+.panel>b,.actions b{font-size:16px}
+.fields label{font-size:14px}
+.fields input,.toolbar input,.toolbar select{font-size:16px}
+.stats{font-size:15px;line-height:1.65}
+.company{font-size:clamp(19px,1.55vw,23px)}
+.page{font-size:13px}
+.product-title{font-size:16px;line-height:1.55}
+.meta{font-size:14px;line-height:1.65}
+.cert{font-size:13px;line-height:1.65}
+.choices label{font-size:14px}
+.remark{font-size:14px}
+.collab-details summary{font-size:14px}
+.collab-body p{font-size:14px;line-height:1.7}
+.links{font-size:14px}
+.btn{font-size:15px}
+.foot{font-size:13px;line-height:1.7}
+@media(max-width:700px){
+ .hero .wrap>div:first-child{font-size:14px!important}
+ .hero h1{font-size:25px}
+ .hero p{font-size:15px}
+ .company{font-size:20px}
+ .product-title{font-size:16px}
+ .meta,.collab-body p{font-size:14px}
+ .cert{font-size:13px}
+ .choices label,.remark{font-size:14px}
+ .toolbar input,.toolbar select{font-size:16px}
+}
+
 </style></head><body>
-<header class="hero"><div class="wrap"><div style="font-size:12px;letter-spacing:.12em;color:#c7dce3">TAIWAN MEDICAL DEVICE & SUPPLIES INDUSTRY ASSOCIATION</div><h1>部桃｜國產醫材產品需求盤點</h1><p>會員廠產品總覽・臨床試驗合作・示範場域 POC 需求媒合</p><div class="note">本頁供院內需求盤點及後續產品交流媒合使用。勾選僅代表科內認知或了解意願，不代表採購、試用或臨床驗證承諾。</div></div></header>
+<header class="hero"><div class="wrap"><div style="font-size:15px;letter-spacing:.08em;color:#d8e8ec;font-weight:700">臺灣醫材公會｜國產醫材產品</div><h1>部桃｜國產醫材產品需求盤點</h1><p>會員廠產品總覽・臨床試驗合作・示範場域 POC 需求媒合</p><div class="note">本頁供院內需求盤點及後續產品交流媒合使用。勾選僅代表科內認知或了解意願，不代表採購、試用或臨床驗證承諾。</div></div></header>
 <main>
 <section class="panel"><b>填寫單位資訊</b><div class="fields" style="margin-top:12px"><div><label>科別／單位 <span class="required">＊必填</span></label><input id="dept" required placeholder="例如：骨科、護理部"></div><div><label>填寫人 <span class="required">＊必填</span></label><input id="person" required placeholder="請填寫姓名"></div><div><label>聯絡方式 <span class="required">＊必填</span></label><input id="contact" required placeholder="分機或電子郵件"></div></div><div class="meta">三項資料皆為必填，以利公會後續確認需求及安排廠商交流。</div></section>
 <div class="toolbar"><input id="q" placeholder="搜尋公司、產品或關鍵字"><select id="filter"><option value="">全部科別分類</option></select><select id="company"><option value="">全部廠商</option></select><select id="pageSize" aria-label="每頁顯示廠商數"><option value="5" selected>每頁 5 家</option><option value="10">每頁 10 家</option></select></div>
